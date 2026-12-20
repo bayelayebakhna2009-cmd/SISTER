@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour ma sœur ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(140deg,#170d2b,#48235e,#172b49);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.star {
+  position: fixed;
+  top: -20px;
+  color: #f8dca0;
+  animation: fall linear infinite;
+  z-index: 5;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+section {
+  min-height: 100vh;
+  padding: 60px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  padding: 30px 22px;
+  border: 1px solid #e5c4f1;
+  border-radius: 22px;
+  background: #241438eF;
+  box-shadow: 0 0 35px #dca9ff33;
+}
+
+h1, h2 {
+  color: #f0c9ff;
+}
+
+.logo {
+  font-size: 70px;
+  margin: 15px;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+button {
+  background: #e4b9f3;
+  color: #321943;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.heart {
+  font-size: 55px;
+  animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+.small {
+  color: #e5c4f1;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section id="accueil">
+  <div class="card">
+    <div class="logo">💜</div>
+    <h1>Une petite surprise...</h1>
+    <p>
+      Pour une personne qui occupe
+      une place immense dans ma vie.
+    </p>
+    <p>Tu devines pour qui ? 👀</p>
+
+    <button onclick="go('cadeau')">
+      ✨ Découvrir
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="cadeau">
+  <div class="card">
+    <div class="logo">👭</div>
+    <h1>MA SŒUR !</h1>
+
+    <p>
+      Ma sœur, ma meilleure pote,
+      mon amie...
+    </p>
+
+    <p>
+      MA FESSE DROITE 🤣🤣
+    </p>
+
+    <p>
+      Je n'ai pas les mots, vraiment.
+      Peut-être que j'aurais dû attendre jusqu'à Noël !
+    </p>
+
+    <button onclick="go('qualites')">
+      Mais laisse-moi te dire... ❤️
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="qualites">
+  <div class="card">
+    <div class="logo">🌷</div>
+    <h1>Tu es spéciale</h1>
+
+    <p>
+      Tu es une personne merveilleuse,
+      remplie de bonté.
+    </p>
+
+    <p>
+      J'aime te taquiner, des fois j'abuse,
+      mais c'est normal...
+    </p>
+
+    <p>
+      TU ES MA STARRRRR EN FAITEEEE ! 😂❤️
+    </p>
+
+    <button onclick="go('merci')">
+      Et ce n'est pas tout...
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section id="merci">
+  <div class="card">
+    <div class="heart">❤️</div>
+    <h1>Une chose importante...</h1>
+
+    <p>
+      Je suis heureux que Dieu t'ait mise
+      sur mon chemin.
+    </p>
+
+    <p>
+      Ta présence compte énormément
+      et je voulais simplement que tu le saches.
+    </p>
+
+    <p>
+      Oh puchu puchu sisterrrr !
+      I LOVE UUUU ! ❤️
+    </p>
+
+    <button onclick="go('fin')">
+      Une dernière chose...
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 5 -->
+<section id="fin">
+  <div class="card">
+    <div class="logo">💜✨</div>
+
+    <h1>Pour toujours...</h1>
+
+    <p>
+      Vis longtemps à mes côtés.
+    </p>
+
+    <p>
+      Continue d'être cette personne merveilleuse
+      que tu es.
+    </p>
+
+    <div class="heart">❤️</div>
+
+    <h2>Je t'aime, sisterrrr !</h2>
+
+    <p class="small">
+      Ta présence est un cadeau dans ma vie.
+    </p>
+
+    <button onclick="go('accueil')">
+      ↻ Recommencer
+    </button>
+  </div>
+</section>
+
+<script>
+
+// Navigation
+function go(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// Étoiles animées
+for(let i=0;i<45;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.textContent="✦";
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(4+Math.random()*7)+"s";
+  s.style.animationDelay=Math.random()*5+"s";
+  s.style.fontSize=(10+Math.random()*18)+"px";
+  document.body.appendChild(s);
+}
+
+</script>
+
+</body>
+</html>
